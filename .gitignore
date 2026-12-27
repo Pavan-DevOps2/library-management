@@ -1,0 +1,22 @@
+﻿# Build & runtime outputs
+**/target/
+**/node_modules/
+**/dist/
+**/uploads/
+*.log
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.dump
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

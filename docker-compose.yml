@@ -1,0 +1,20 @@
+services:
+  library-mysql:
+    image: mysql:8.4
+    container_name: library-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${LIBRARY_MYSQL_ROOT_PASSWORD:-library_root}
+      MYSQL_DATABASE: ${LIBRARY_DB_NAME:-library_db}
+    ports:
+      - "${LIBRARY_MYSQL_PORT:-3308}:3306"
+    volumes:
+      - library_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${LIBRARY_MYSQL_ROOT_PASSWORD:-library_root}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  library_mysql_data:
